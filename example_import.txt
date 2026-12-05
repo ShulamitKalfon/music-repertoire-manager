@@ -1,0 +1,8 @@
+# קובץ לדוגמה לייבוא יצירות (שורות שמתחילות ב-# מדולגות).
+# כל שורה: שם היצירה - מלחין - קצב - כלי (הכלי לא חובה; בלעדיו נלקח הכלי שנבחר בטופס).
+# הכלי יכול להיות באנגלית או בעברית. הרמה, התקופה, הסולם והאורך נבחרים במסך הייבוא.
+Badinerie - J.S. Bach - Presto - flute
+Sicilienne - Gabriel Fauré - Andante - flute
+Cello Suite No. 1 - J.S. Bach - Moderato - cello
+Syrinx by Claude Debussy ; Moderato ; חליל צד
+Gymnopédie No. 1 | אריק סאטי | אדאג'יו | פסנתר
