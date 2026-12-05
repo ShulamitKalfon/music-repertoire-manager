@@ -1,0 +1,11 @@
+# קובץ לדוגמה לייבוא יצירות (שורות שמתחילות ב-# מדולגות).
+# רק שם היצירה הוא חובה. אפשר להוסיף, בכל סדר ובעברית או באנגלית:
+# מלחין, קצב, כלי, רמה (רמה 3 / level 3), אורך (3 דקות / 3 min), סולם (לה מינור / A minor), תקופה (קלאסי / classical).
+# מה שלא כתוב כאן נלקח מהשדות במסך הייבוא, ואם גם הם ריקים הוא נשאר לא מוגדר.
+Badinerie - J.S. Bach - Presto - flute - level 4 - 2 min - B minor - baroque
+Sicilienne - Gabriel Fauré - Andante - flute
+Cello Suite No. 1 - J.S. Bach - Moderato - cello - רמה 5
+Syrinx by Claude Debussy ; Moderato ; חליל צד
+Gymnopédie No. 1 | אריק סאטי | אדאג'יו | פסנתר | רמה: 2 | סולם: רה מז'ור | תקופה: impressionist
+Für Elise - Beethoven - Moderato - piano - רמה 3 - 3 דקות - לה מינור - קלאסי
+Just a title with nothing else
