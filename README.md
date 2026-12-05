@@ -1,43 +1,36 @@
-# אפליקציית מורים ויצירות מוזיקליות
+# Music Repertoire & Teachers Management Application
 
-הרצה (Python 3.9 ומעלה, ללא התקנת ספריות נוספות):
+A desktop application built with Python and Tkinter for managing musical repertoire catalogs, importing piece metadata from files, searching teachers and repertoire, and sharing downloadable lesson materials.
 
-    python main.py
+## Overview
 
-בלינוקס ייתכן שצריך להתקין את Tkinter: `sudo apt install python3-tk`
+The application supports role-based workflows across administrators, teachers, and students, backed by a local SQLite database (`music_app.db`) initialized automatically on startup. It requires only the Python standard library (Python 3.9+) with no external package installations.
 
-## מנהל המערכת
-כניסה דרך מסך "כניסה" עם שם המשתמש `Sol.k`. הסיסמה נשמרת כגיבוב בלבד (לא בטקסט גלוי);
-אפשר להחליפה במסך "שינוי סיסמת מנהל". בניהול יש:
-<<<<<<< HEAD
-- **מאגר יצירות וייבוא מקובץ**: בקובץ txt/csv רק שם היצירה הוא חובה. כל השאר רשות: מלחין, קצב, כלי, רמה (1-5), אורך, סולם ותקופה, בעברית או באנגלית ובכל סדר (ראו `example_import.txt`; למשל `Für Elise - Beethoven - piano - רמה 3 - 3 דקות - A minor - classical`). אפשר גם csv עם כותרות (יצירה, מלחין, קצב, כלי, רמה, אורך, סולם, תקופה). בטופס הייבוא אפשר (לא חובה) לבחור ערכי ברירת מחדל למה שלא כתוב בקובץ; מה שלא נקבע בשום מקום נשאר לא מוגדר. ביצירה ללא רמה/תקופה/כלי החיפוש לא מסנן לפי אותו מאפיין. כינויי כלים נוספים מוסיפים ב-`importer.py` (`_INSTRUMENT_INDEX`).
-  יש תצוגה מקדימה לפני ההכנסה. יצירה שכבר קיימת לא נכפלת, ופרטים שחסרו בה (כלי, רמה, סולם...) מושלמים מהשורה החדשה.
-=======
-- **מאגר יצירות וייבוא מקובץ**: בוחרים כלי, רמה (1-5), תקופה (ומקור שירים אם נבחרה התקופה "שירים"),
-<<<<<<< HEAD
-  ואורך (לא חובה), ואז קובץ txt/csv. שם היצירה, המלחין, הקצב והכלי נקלטים מהקובץ (ראו `example_import.txt`). הכלי בשורה יכול להיות באנגלית או בעברית; בשורה בלי כלי נלקח הכלי שנבחר בטופס. כינויי כלים נוספים מוסיפים ב-`importer.py` (`_INSTRUMENT_INDEX`).
-=======
-  סולם ואורך (לא חובה), ואז קובץ txt/csv. שם היצירה, המלחין והקצב נקלטים מהקובץ (ראו `example_import.txt`).
->>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
-  יש תצוגה מקדימה לפני ההכנסה. יצירה שכבר קיימת לא נכפלת, ואם רק הכלי חסר הוא מתווסף אליה.
->>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
-- **הכנסת תכנים להורדה**: קבצים שמורים רואים באזור האישי שלהם ("שיעורים ותכנים להורדה").
-- **מורים שאינם רשומים**: מופיעים בחיפוש מורה של תלמידים רשומים.
-- **פרופילי הנרשמים**: צפייה בכל התלמידים והמורים הרשומים (בלי סיסמאות).
+## Key Features
 
-## מבנה
-- `main.py` נקודת ההתחלה
-- `config.py` רשימות (כלים, תקופות, סולמות, אזורים), סבילות החיפוש והגדרות המנהל
-- `database.py` משתמשים, פרופילים, יצירות, מורים לא רשומים ותכנים (SQLite, הקובץ music_app.db נוצר אוטומטית)
-- `importer.py` קריאת קובץ יצירות
-- `sources.py` חיפוש ב-IMSLP (חי) וקישורי חיפוש לאתרים נוספים
-- `catalog.py` מאגר יצירות התחלתי
-- `search.py` לוגיקת החיפוש
-- `ui/` המסכים (`admin_screens.py`, `admin_pieces.py` למנהל)
+### Repertoire Catalog & Batch File Import
+- **Flexible TXT / CSV Ingestion:** Imports musical pieces from `.txt` or `.csv` files (including header-based CSV files or delimited lines such as `Für Elise - Beethoven - piano - level 3 - 3 min - A minor - classical` / Hebrew equivalents). Only the piece title is required; composer, tempo, instrument, difficulty level (`1–5`), duration, key, and era are optional and order-independent.
+- **Form Defaults & Partial Filtering:** Allows administrators to optionally supply fallback values in the import form for unspecified fields. Fields left undefined remain unset, and search queries skip filtering on attributes not present on a piece.
+- **Preview & Deduplication:** Displays a preview before committing imported records. Existing pieces are not duplicated; missing metadata fields (such as instrument, level, or key) are enriched from incoming records.
+- **Extensible Instrument Mapping:** Additional instrument aliases and synonyms can be registered in `importer.py` (`_INSTRUMENT_INDEX`).
 
-## הערה על שדרוג
-<<<<<<< HEAD
-בהרצה ראשונה על מסד נתונים קיים, הרמות של מורים קיימים ממירות אוטומטית מסולם 1-10 ל-1-5, וטבלת היצירות עוברת אוטומטית למבנה שבו רמה, תקופה וכלי אינם חובה (היצירות הקיימות נשמרות).
-=======
-בהרצה ראשונה על מסד נתונים קיים, הרמות של מורים קיימים ממירות אוטומטית מסולם 1-10 ל-1-5.
->>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
+### Administration, Users & Content
+- **Admin Authentication:** Accessible from the login screen with username `Sol.k`. Passwords are stored as cryptographic hashes rather than plain text and can be rotated via the admin password change view.
+- **Downloadable Materials:** Uploaded lesson files and resources are exposed to users in their personal area under downloadable lessons and materials.
+- **Unregistered Teachers:** Non-registered teachers appear in search results when registered students look for instructors.
+- **Registered User Profiles:** Administrators can inspect registered student and teacher profiles without exposing passwords.
+
+## Project Structure
+
+```text
+music_app/
+├── main.py          # Application entry point
+├── config.py        # Domain lists (instruments, eras, keys, regions), search tolerances, and admin settings
+├── database.py      # SQLite schema, users, profiles, pieces, unregistered teachers, and downloadable content
+├── importer.py      # TXT/CSV parser, normalization, and deduplication/enrichment logic
+├── sources.py       # Live IMSLP search integration and external reference links
+├── catalog.py       # Initial seed catalog of musical pieces
+├── search.py        # Search and filtering logic
+└── ui/              # Tkinter screens and forms (including admin_screens.py and admin_pieces.py)
+sudo apt install python3-tk
+python main.py
