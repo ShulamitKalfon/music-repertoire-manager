@@ -17,7 +17,10 @@ from collections import Counter
 
 from config import SONGS_PERIOD, TEMPOS
 from search import all_pieces
+<<<<<<< HEAD
 from sources import INSTRUMENT_EN
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
 
 _QUOTES = re.compile(r"[\"'׳’`״]")
 _SPLIT = re.compile(r"\t|\s*\|\s*|\s*;\s*|\s+[-–—]\s+|\s*[–—]\s*")
@@ -26,7 +29,10 @@ _BY = re.compile(r"\s+(?:by|מאת)\s+", re.IGNORECASE)
 _TITLE_HEADERS = {"title", "name", "piece", "שם", "שם היצירה", "יצירה"}
 _COMPOSER_HEADERS = {"composer", "מלחין", "שם המלחין"}
 _TEMPO_HEADERS = {"tempo", "קצב", "שם הקצב"}
+<<<<<<< HEAD
 _INSTRUMENT_HEADERS = {"instrument", "כלי", "כלי נגינה"}
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
 
 
 def _norm(text):
@@ -44,6 +50,7 @@ def _tempo_index():
 
 _TEMPO_INDEX = _tempo_index()
 
+<<<<<<< HEAD
 # שמות כלים באנגלית ובעברית -> השם התקני. כינויים נוספים מוסיפים כאן.
 _INSTRUMENT_INDEX = {_norm(en): he for he, en in INSTRUMENT_EN.items() if en}
 _INSTRUMENT_INDEX.update({_norm(he): he for he in INSTRUMENT_EN if he != "אחר"})
@@ -58,6 +65,8 @@ def parse_instrument(text):
     """שם כלי (עברי או אנגלי) -> השם התקני מ-config.INSTRUMENTS, או None אם לא מזוהה."""
     return _INSTRUMENT_INDEX.get(_norm(text))
 
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
 
 def parse_tempo(text):
     """שם קצב (לטיני או עברי) -> השם התקני מ-config.TEMPOS, או None אם לא מזוהה."""
@@ -102,15 +111,22 @@ def _header_map(cells):
             m.setdefault("composer", i)
         elif c in _TEMPO_HEADERS:
             m.setdefault("tempo", i)
+<<<<<<< HEAD
         elif c in _INSTRUMENT_HEADERS:
             m.setdefault("instrument", i)
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
     return m if "title" in m else None
 
 
 def parse_file(path):
     """
+<<<<<<< HEAD
     מחזיר (entries, skipped). כל entry: line, title, composer, tempo (שם תקני או None),
     instrument (שם תקני או None אם לא צוין בשורה), notes (רשימת הערות).
+=======
+    מחזיר (entries, skipped). כל entry: line, title, composer, tempo (שם תקני או None), notes (רשימת הערות).
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
     skipped: [(מספר שורה, סיבה)].
     """
     rows = _rows_from_text(read_file_text(path), path)
@@ -120,6 +136,7 @@ def parse_file(path):
     entries, skipped = [], []
     for line, cells in rows:
         notes = []
+<<<<<<< HEAD
         instrument, instrument_raw = None, ""
         if header:
             get = lambda k: cells[header[k]] if k in header and header[k] < len(cells) else ""
@@ -134,6 +151,17 @@ def parse_file(path):
                     tempo_raw = cell
                 elif i > 0 and not instrument and parse_instrument(cell):   # התא הראשון הוא שם היצירה
                     instrument = parse_instrument(cell)
+=======
+        if header:
+            get = lambda k: cells[header[k]] if k in header and header[k] < len(cells) else ""
+            title, composer, tempo_raw = get("title"), get("composer"), get("tempo")
+        else:
+            tempo_raw = ""
+            rest = []
+            for cell in cells:
+                if not tempo_raw and parse_tempo(cell):
+                    tempo_raw = cell
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
                 else:
                     rest.append(cell)
             rest = [c for c in rest if c]
@@ -157,10 +185,14 @@ def parse_file(path):
         tempo = parse_tempo(tempo_raw) if tempo_raw else None
         if tempo_raw and not tempo:
             notes.append(f"קצב לא מזוהה: {tempo_raw}")
+<<<<<<< HEAD
         if instrument_raw and not instrument:
             notes.append(f"כלי לא מזוהה: {instrument_raw} (ייעשה שימוש בכלי שנבחר בטופס)")
         entries.append({"line": line, "title": title, "composer": composer, "tempo": tempo,
                         "instrument": instrument, "notes": notes})
+=======
+        entries.append({"line": line, "title": title, "composer": composer, "tempo": tempo, "notes": notes})
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
     return entries, skipped
 
 
@@ -192,8 +224,13 @@ def resolve_composer(text, known):
 
 def build_rows(entries, params):
     """
+<<<<<<< HEAD
     params: instrument (כלי ברירת מחדל לשורות שלא צוין בהן כלי), difficulty (1-5), period,
     origin (לשירים), key (או None), minutes (או None). מחזיר רשימת יצירות במבנה של המאגר.
+=======
+    params: instrument, difficulty (1-5), period, origin (לשירים), key (או None), minutes (או None).
+    מחזיר רשימת יצירות במבנה של המאגר.
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
     """
     known = _known_composers()
     rows = []
@@ -205,6 +242,10 @@ def build_rows(entries, params):
             "song_origin": params.get("origin") if params["period"] == SONGS_PERIOD else None,
             "key": params.get("key"), "minutes": params.get("minutes"),
             "difficulty": params["difficulty"], "tempo": e["tempo"],
+<<<<<<< HEAD
             "instruments": [e.get("instrument") or params["instrument"]],
+=======
+            "instruments": [params["instrument"]],
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         })
     return rows

@@ -6,7 +6,11 @@ import webbrowser
 from tkinter import messagebox, ttk
 
 import database
+<<<<<<< HEAD
 from config import (ANY, INSTRUMENTS, LEARNING_PLACES, PERIODS, REGIONS, SONG_ORIGINS,
+=======
+from config import (ANY, INSTRUMENTS, KEYS, LEARNING_PLACES, PERIODS, REGIONS, SONG_ORIGINS,
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
                     SONGS_PERIOD, TEACHING_SUBJECTS, TEMPOS)
 from search import all_pieces, search_pieces, search_teachers
 from sources import SITES, imslp_search, site_search_url
@@ -47,6 +51,10 @@ class PieceSearchScreen(ttk.Frame):
         form.pack(fill="x")
         self.instrument = tk.StringVar()
         self.years = tk.StringVar(value="1")
+<<<<<<< HEAD
+=======
+        self.key = tk.StringVar(value=ANY)
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         self.duration = tk.StringVar(value="3")
         self.difficulty = tk.StringVar()
         self.composer = tk.StringVar()
@@ -56,6 +64,10 @@ class PieceSearchScreen(ttk.Frame):
 
         form_row(form, 0, "כלי נגינה", combo(form, INSTRUMENTS, self.instrument))
         form_row(form, 1, "מספר שנות נגינה", spin(form, self.years, 0, 80))
+<<<<<<< HEAD
+=======
+        form_row(form, 2, "סולם רצוי", combo(form, [ANY] + KEYS, self.key))
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         form_row(form, 3, "אורך היצירה (בדקות נגינה)", spin(form, self.duration, 1, 60))
 
         form_row(form, 4, "רמת קושי (1 עד 5)", combo(form, level_choices(), self.difficulty, 8))
@@ -109,7 +121,11 @@ class PieceSearchScreen(ttk.Frame):
             return
         criteria = {
             "instrument": self.instrument.get(), "difficulty": level_from_choice(self.difficulty.get()),
+<<<<<<< HEAD
             "duration": duration, "key": None,
+=======
+            "duration": duration, "key": None if self.key.get() == ANY else self.key.get(),
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
             "composer": self.composer.get(), "period": None if self.period.get() == ANY else self.period.get(),
             "origin": None if self.origin.get() == ANY else self.origin.get(),
             "tempo": None if self.tempo.get() == ANY else self.tempo.get().split(" - ")[0],

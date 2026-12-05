@@ -6,7 +6,11 @@ from tkinter import filedialog, messagebox, ttk
 import database
 import importer
 from catalog import CATALOG
+<<<<<<< HEAD
 from config import INSTRUMENTS, PERIODS, SONG_ORIGINS, SONGS_PERIOD
+=======
+from config import INSTRUMENTS, KEYS, PERIODS, SONG_ORIGINS, SONGS_PERIOD
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
 from ui.admin_screens import _note, make_tree
 from ui.common import ScrollFrame, combo, entry, form_row, level_choices, level_from_choice, section, title
 
@@ -33,8 +37,13 @@ class AdminPiecesScreen(ttk.Frame):
         form.pack(fill="x")
         self.instrument, self.level = tk.StringVar(), tk.StringVar()
         self.period, self.origin = tk.StringVar(), tk.StringVar()
+<<<<<<< HEAD
         self.minutes = tk.StringVar()
         form_row(form, 0, "כלי נגינה (לשורות שלא צוין בהן כלי בקובץ)", combo(form, INSTRUMENTS, self.instrument))
+=======
+        self.key, self.minutes = tk.StringVar(value=NOT_SET), tk.StringVar()
+        form_row(form, 0, "כלי נגינה", combo(form, INSTRUMENTS, self.instrument))
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         form_row(form, 1, "רמה (1 עד 5)", combo(form, level_choices(), self.level, 8))
         period_cb = combo(form, PERIODS, self.period)
         form_row(form, 2, "תקופה", period_cb)
@@ -43,6 +52,10 @@ class AdminPiecesScreen(ttk.Frame):
         form_row(self.origin_row, 0, "שירים", combo(self.origin_row, SONG_ORIGINS, self.origin))
         self.origin_row.grid_remove()
         period_cb.bind("<<ComboboxSelected>>", self.toggle_origin)
+<<<<<<< HEAD
+=======
+        form_row(form, 4, "סולם (אם ידוע)", combo(form, [NOT_SET] + KEYS, self.key))
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         form_row(form, 5, "אורך בדקות (אם ידוע)", entry(form, self.minutes, 8))
 
         ttk.Button(body, text="בחירת קובץ...", style="Big.TButton", command=self.choose_file).pack(pady=(14, 4))
@@ -77,6 +90,11 @@ class AdminPiecesScreen(ttk.Frame):
 
     def _collect(self):
         """פרמטרי הייבוא מהטופס, או ValueError עם הודעה בעברית."""
+<<<<<<< HEAD
+=======
+        if not self.instrument.get():
+            raise ValueError("יש לבחור כלי נגינה.")
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         if not self.level.get():
             raise ValueError("יש לבחור רמה.")
         if not self.period.get():
@@ -92,9 +110,15 @@ class AdminPiecesScreen(ttk.Frame):
             except ValueError:
                 raise ValueError("אורך היצירה חייב להיות מספר שלם חיובי (או ריק).")
         return {
+<<<<<<< HEAD
             "instrument": self.instrument.get() or None, "difficulty": level_from_choice(self.level.get()),
             "period": self.period.get(), "origin": self.origin.get() or None,
             "key": None, "minutes": minutes,
+=======
+            "instrument": self.instrument.get(), "difficulty": level_from_choice(self.level.get()),
+            "period": self.period.get(), "origin": self.origin.get() or None,
+            "key": None if self.key.get() == NOT_SET else self.key.get(), "minutes": minutes,
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         }
 
     # ---------- קובץ ותצוגה מקדימה ----------
@@ -116,6 +140,7 @@ class AdminPiecesScreen(ttk.Frame):
             _note(self.preview, "לא נמצאו יצירות בקובץ.")
             return
         section(self.preview, f"תצוגה מקדימה: {len(self.entries)} יצירות").pack(fill="x", pady=(12, 4))
+<<<<<<< HEAD
         cols = ("note", "instrument", "tempo", "composer", "title", "line")
         frame, tree = make_tree(
             self.preview, cols,
@@ -125,6 +150,17 @@ class AdminPiecesScreen(ttk.Frame):
         for e in self.entries:
             tree.insert("", "end", values=(
                 "; ".join(e["notes"]), e["instrument"] or "(מהטופס)", e["tempo"].split(" ")[0] if e["tempo"] else "-",
+=======
+        cols = ("note", "tempo", "composer", "title", "line")
+        frame, tree = make_tree(
+            self.preview, cols,
+            {"note": "הערה", "tempo": "קצב", "composer": "מלחין", "title": "יצירה", "line": "שורה"},
+            {"note": 190, "tempo": 110, "composer": 190, "title": 250, "line": 50},
+            height=min(len(self.entries), 10))
+        for e in self.entries:
+            tree.insert("", "end", values=(
+                "; ".join(e["notes"]), e["tempo"].split(" ")[0] if e["tempo"] else "-",
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
                 e["composer"] or "-", e["title"], e["line"]))
         frame.pack(fill="x", pady=4)
         if skipped:
@@ -138,9 +174,12 @@ class AdminPiecesScreen(ttk.Frame):
         except ValueError as e:
             messagebox.showwarning("חסר מידע", str(e))
             return
+<<<<<<< HEAD
         if not params["instrument"] and any(not e["instrument"] for e in self.entries):
             messagebox.showwarning("חסר מידע", "בחלק מהשורות לא צוין כלי. יש לבחור כלי נגינה בטופס.")
             return
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
         stats = database.add_pieces(importer.build_rows(self.entries, params))
         messagebox.showinfo(
             "בוצע",
