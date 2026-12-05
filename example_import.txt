@@ -1,0 +1,6 @@
+# קובץ לדוגמה לייבוא יצירות (שורות שמתחילות ב-# מדולגות).
+# כל שורה: שם היצירה - מלחין - קצב. הכלי, הרמה והתקופה נבחרים במסך הייבוא.
+Badinerie - J.S. Bach - Presto
+Sicilienne - Gabriel Fauré - Andante
+Syrinx by Claude Debussy ; Moderato
+Gymnopédie No. 1 | אריק סאטי | אדאג'יו
