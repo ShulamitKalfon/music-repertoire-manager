@@ -1,4 +1,5 @@
 # קובץ לדוגמה לייבוא יצירות (שורות שמתחילות ב-# מדולגות).
+<<<<<<< HEAD
 # רק שם היצירה הוא חובה. אפשר להוסיף, בכל סדר ובעברית או באנגלית:
 # מלחין, קצב, כלי, רמה (רמה 3 / level 3), אורך (3 דקות / 3 min), סולם (לה מינור / A minor), תקופה (קלאסי / classical).
 # מה שלא כתוב כאן נלקח מהשדות במסך הייבוא, ואם גם הם ריקים הוא נשאר לא מוגדר.
@@ -9,3 +10,20 @@ Syrinx by Claude Debussy ; Moderato ; חליל צד
 Gymnopédie No. 1 | אריק סאטי | אדאג'יו | פסנתר | רמה: 2 | סולם: רה מז'ור | תקופה: impressionist
 Für Elise - Beethoven - Moderato - piano - רמה 3 - 3 דקות - לה מינור - קלאסי
 Just a title with nothing else
+=======
+<<<<<<< HEAD
+# כל שורה: שם היצירה - מלחין - קצב - כלי (הכלי לא חובה; בלעדיו נלקח הכלי שנבחר בטופס).
+# הכלי יכול להיות באנגלית או בעברית. הרמה, התקופה, הסולם והאורך נבחרים במסך הייבוא.
+Badinerie - J.S. Bach - Presto - flute
+Sicilienne - Gabriel Fauré - Andante - flute
+Cello Suite No. 1 - J.S. Bach - Moderato - cello
+Syrinx by Claude Debussy ; Moderato ; חליל צד
+Gymnopédie No. 1 | אריק סאטי | אדאג'יו | פסנתר
+=======
+# כל שורה: שם היצירה - מלחין - קצב. הכלי, הרמה והתקופה נבחרים במסך הייבוא.
+Badinerie - J.S. Bach - Presto
+Sicilienne - Gabriel Fauré - Andante
+Syrinx by Claude Debussy ; Moderato
+Gymnopédie No. 1 | אריק סאטי | אדאג'יו
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72

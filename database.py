@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS pieces (
     title TEXT NOT NULL,
     composer_he TEXT NOT NULL DEFAULT '',
     composer_en TEXT NOT NULL DEFAULT '',
+<<<<<<< HEAD
     period TEXT,
     song_origin TEXT,
     musical_key TEXT,
@@ -68,6 +69,15 @@ CREATE TABLE IF NOT EXISTS pieces (
     difficulty INTEGER,
     tempo TEXT,
     instruments TEXT NOT NULL DEFAULT '[]'
+=======
+    period TEXT NOT NULL,
+    song_origin TEXT,
+    musical_key TEXT,
+    minutes INTEGER,
+    difficulty INTEGER NOT NULL,
+    tempo TEXT,
+    instruments TEXT NOT NULL
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
 );
 -- מורים שהמנהל הוסיף ואינם רשומים לאפליקציה; מופיעים בחיפוש מורה של תלמידים
 CREATE TABLE IF NOT EXISTS listed_teachers (
@@ -124,6 +134,7 @@ def init_db():
             conn.execute("UPDATE teachers SET level_min = (level_min + 1) / 2, level_max = (level_max + 1) / 2")
             conn.execute("PRAGMA user_version = 1")
 
+<<<<<<< HEAD
         # מיגרציה 2: בטבלת היצירות רמה, תקופה וכלי הפכו לשדות רשות (בלי NOT NULL)
         if conn.execute("PRAGMA user_version").fetchone()[0] < 2:
             info = {r["name"]: r for r in conn.execute("PRAGMA table_info(pieces)")}
@@ -145,6 +156,8 @@ def init_db():
                 """)
             conn.execute("PRAGMA user_version = 2")
 
+=======
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
         # יצירת חשבון המנהל בפעם הראשונה (הסיסמה נשמרת כגיבוב בלבד)
         if not conn.execute("SELECT 1 FROM admin_accounts").fetchone():
             conn.execute("INSERT INTO admin_accounts (username, password_hash, salt) VALUES (?,?,?)",
@@ -352,6 +365,7 @@ def _same_composer(a, b):
     return not names_a or not names_b or bool(names_a & names_b)
 
 
+<<<<<<< HEAD
 def _compatible(old, new):
     """שני ערכים שאפשר לאחד: זהים, או שאחד מהם לא צוין."""
     return old is None or new is None or old == new
@@ -363,11 +377,18 @@ def add_pieces(rows):
     יצירה זהה (שם, מלחין, ורמה ותקופה זהות או שאחת מהן לא צוינה) לא נכפלת: כלים ופרטים
     שחסרו ביצירה הקיימת מושלמים מהשורה החדשה.
     מחזיר {"added", "merged", "duplicates"}.
+=======
+def add_pieces(rows):
+    """
+    מוסיף יצירות למאגר. יצירה זהה (שם, מלחין, רמה, תקופה) לא נכפלת: אם הכלי חסר מוסיפים אותו
+    לרשימת הכלים של היצירה הקיימת. מחזיר {"added", "merged", "duplicates"}.
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
     """
     stats = {"added": 0, "merged": 0, "duplicates": 0}
     with db() as conn:
         for p in rows:
             candidates = conn.execute(
+<<<<<<< HEAD
                 "SELECT * FROM pieces WHERE lower(title) = lower(?)", (p["title"],)).fetchall()
             match = next((_piece_row_to_dict(c) for c in candidates
                           if _same_composer(c, p)
@@ -400,13 +421,35 @@ def add_pieces(rows):
                     stats["merged"] += 1
                 else:
                     stats["duplicates"] += 1
+=======
+                "SELECT * FROM pieces WHERE difficulty = ? AND period = ? AND IFNULL(song_origin, '') = ?",
+                (p["difficulty"], p["period"], p.get("song_origin") or "")).fetchall()
+            match = next((_piece_row_to_dict(c) for c in candidates
+                          if c["title"].casefold() == p["title"].casefold()
+                          and _same_composer(c, p)), None)
+            if match:
+                new = [i for i in p["instruments"] if i not in match["instruments"]]
+                tempo = match["tempo"] or p.get("tempo")
+                he = match["composer_he"] or p["composer_he"]
+                en = match["composer_en"] or p["composer_en"]
+                if new or (tempo, he, en) != (match["tempo"], match["composer_he"], match["composer_en"]):
+                    conn.execute("UPDATE pieces SET instruments = ?, tempo = ?, composer_he = ?, composer_en = ? WHERE id = ?",
+                                 (json.dumps(match["instruments"] + new, ensure_ascii=False), tempo, he, en, match["id"]))
+                stats["merged" if new else "duplicates"] += 1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
                 continue
             conn.execute(
                 "INSERT INTO pieces (title, composer_he, composer_en, period, song_origin, musical_key, "
                 "minutes, difficulty, tempo, instruments) VALUES (?,?,?,?,?,?,?,?,?,?)",
+<<<<<<< HEAD
                 (p["title"], p["composer_he"], p["composer_en"], p.get("period"), p.get("song_origin"),
                  p.get("key"), p.get("minutes"), p.get("difficulty"), p.get("tempo"),
                  json.dumps(p.get("instruments") or [], ensure_ascii=False)))
+=======
+                (p["title"], p["composer_he"], p["composer_en"], p["period"], p.get("song_origin"),
+                 p.get("key"), p.get("minutes"), p["difficulty"], p.get("tempo"),
+                 json.dumps(p["instruments"], ensure_ascii=False)))
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
             stats["added"] += 1
     return stats
 

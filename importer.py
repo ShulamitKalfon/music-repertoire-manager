@@ -1,6 +1,7 @@
 """
 ייבוא יצירות מקובץ (למנהל). ללא ממשק, כדי שיהיה קל לבדוק.
 
+<<<<<<< HEAD
 פורמט הקובץ (txt או csv), שורה לכל יצירה. שם היצירה בא ראשון. שאר המאפיינים כולם רשות, בכל סדר,
 בעברית או באנגלית: מלחין, קצב (Largo...Presto), כלי, רמה, אורך, סולם, תקופה.
 שדות מופרדים ב-Tab, ב-|, ב-; או במקף עם רווחים. למשל:
@@ -12,6 +13,15 @@
 ואז גם מספר פשוט בעמודת הרמה או האורך מזוהה.
 
 מאפיין שלא נכתב בקובץ נלקח מערך ברירת המחדל שבמסך הייבוא; ואם גם שם לא נבחר, הוא נשאר ריק.
+=======
+פורמט הקובץ (txt או csv), שורה לכל יצירה: שם היצירה, מלחין, קצב. הסדר חופשי חוץ מכך ששם היצירה
+בא ראשון, והקצב מזוהה לפי שמו (Largo, Adagio, Andante, Moderato, Allegro, Vivace, Presto או התעתיק
+בעברית). שדות מופרדים ב-Tab, ב-|, ב-; או במקף עם רווחים (למשל: Für Elise - Beethoven - Moderato).
+אפשר גם "שם היצירה by מלחין" או "שם היצירה מאת מלחין". בקובץ csv אפשר שורת כותרות
+(יצירה, מלחין, קצב / title, composer, tempo).
+
+הכלי, הרמה, התקופה, הסולם והאורך נקבעים פעם אחת לכל הקובץ, במסך הייבוא.
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
 """
 import csv
 import io
@@ -19,9 +29,18 @@ import os
 import re
 from collections import Counter
 
+<<<<<<< HEAD
 from config import KEYS, LEVEL_MAX, LEVEL_MIN, PERIODS, SONGS_PERIOD, TEMPOS
 from search import all_pieces
 from sources import INSTRUMENT_EN, KEY_EN
+=======
+from config import SONGS_PERIOD, TEMPOS
+from search import all_pieces
+<<<<<<< HEAD
+from sources import INSTRUMENT_EN
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
 
 _QUOTES = re.compile(r"[\"'׳’`״]")
 _SPLIT = re.compile(r"\t|\s*\|\s*|\s*;\s*|\s+[-–—]\s+|\s*[–—]\s*")
@@ -30,11 +49,18 @@ _BY = re.compile(r"\s+(?:by|מאת)\s+", re.IGNORECASE)
 _TITLE_HEADERS = {"title", "name", "piece", "שם", "שם היצירה", "יצירה"}
 _COMPOSER_HEADERS = {"composer", "מלחין", "שם המלחין"}
 _TEMPO_HEADERS = {"tempo", "קצב", "שם הקצב"}
+<<<<<<< HEAD
 _INSTRUMENT_HEADERS = {"instrument", "כלי", "כלי נגינה"}
 _LEVEL_HEADERS = {"level", "difficulty", "רמה", "רמת קושי", "קושי"}
 _LENGTH_HEADERS = {"length", "duration", "minutes", "אורך", "משך", "דקות", "אורך בדקות"}
 _KEY_HEADERS = {"key", "scale", "סולם"}
 _PERIOD_HEADERS = {"period", "era", "תקופה"}
+=======
+<<<<<<< HEAD
+_INSTRUMENT_HEADERS = {"instrument", "כלי", "כלי נגינה"}
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
 
 
 def _norm(text):
@@ -52,6 +78,10 @@ def _tempo_index():
 
 _TEMPO_INDEX = _tempo_index()
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
 # שמות כלים באנגלית ובעברית -> השם התקני. כינויים נוספים מוסיפים כאן.
 _INSTRUMENT_INDEX = {_norm(en): he for he, en in INSTRUMENT_EN.items() if en}
 _INSTRUMENT_INDEX.update({_norm(he): he for he in INSTRUMENT_EN if he != "אחר"})
@@ -66,6 +96,11 @@ def parse_instrument(text):
     """שם כלי (עברי או אנגלי) -> השם התקני מ-config.INSTRUMENTS, או None אם לא מזוהה."""
     return _INSTRUMENT_INDEX.get(_norm(text))
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
 
 def parse_tempo(text):
     """שם קצב (לטיני או עברי) -> השם התקני מ-config.TEMPOS, או None אם לא מזוהה."""
@@ -74,6 +109,7 @@ def parse_tempo(text):
             or _TEMPO_INDEX.get(_norm(re.sub(r"\(.*?\)", "", text))))
 
 
+<<<<<<< HEAD
 def _prefix_re(*words):
     return r"^\s*(?:" + "|".join(words) + r")\s*[:：]?\s*"
 
@@ -148,6 +184,8 @@ def parse_length(text, bare=False):
     return n if n >= 1 else None
 
 
+=======
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
 def read_file_text(path):
     raw = open(path, "rb").read()
     if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
@@ -174,7 +212,11 @@ def _rows_from_text(text, path):
 
 
 def _header_map(cells):
+<<<<<<< HEAD
     """אם זו שורת כותרות מחזיר {title: i, composer: i, tempo: i, instrument: i, level: i, ...}, אחרת None."""
+=======
+    """אם זו שורת כותרות מחזיר {title: i, composer: i, tempo: i}, אחרת None."""
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
     norm = [_norm(c) for c in cells]
     m = {}
     for i, c in enumerate(norm):
@@ -184,6 +226,7 @@ def _header_map(cells):
             m.setdefault("composer", i)
         elif c in _TEMPO_HEADERS:
             m.setdefault("tempo", i)
+<<<<<<< HEAD
         elif c in _INSTRUMENT_HEADERS:
             m.setdefault("instrument", i)
         elif c in _LEVEL_HEADERS:
@@ -194,13 +237,29 @@ def _header_map(cells):
             m.setdefault("key", i)
         elif c in _PERIOD_HEADERS:
             m.setdefault("period", i)
+=======
+<<<<<<< HEAD
+        elif c in _INSTRUMENT_HEADERS:
+            m.setdefault("instrument", i)
+=======
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
     return m if "title" in m else None
 
 
 def parse_file(path):
     """
+<<<<<<< HEAD
     מחזיר (entries, skipped). כל entry: line, title, composer, notes (רשימת הערות), ואת המאפיינים
     tempo, instrument, difficulty, minutes, key, period - כל אחד שם תקני/מספר, או None אם לא צוין בשורה.
+=======
+<<<<<<< HEAD
+    מחזיר (entries, skipped). כל entry: line, title, composer, tempo (שם תקני או None),
+    instrument (שם תקני או None אם לא צוין בשורה), notes (רשימת הערות).
+=======
+    מחזיר (entries, skipped). כל entry: line, title, composer, tempo (שם תקני או None), notes (רשימת הערות).
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
     skipped: [(מספר שורה, סיבה)].
     """
     rows = _rows_from_text(read_file_text(path), path)
@@ -210,6 +269,7 @@ def parse_file(path):
     entries, skipped = [], []
     for line, cells in rows:
         notes = []
+<<<<<<< HEAD
         e = {"tempo": None, "instrument": None, "difficulty": None, "minutes": None, "key": None, "period": None}
         if header:
             get = lambda k: cells[header[k]] if k in header and header[k] < len(cells) else ""
@@ -244,13 +304,50 @@ def parse_file(path):
                     e["key"] = parse_key(cell)
                 elif e["period"] is None and parse_period(cell):
                     e["period"] = parse_period(cell)
+=======
+<<<<<<< HEAD
+        instrument, instrument_raw = None, ""
+        if header:
+            get = lambda k: cells[header[k]] if k in header and header[k] < len(cells) else ""
+            title, composer, tempo_raw = get("title"), get("composer"), get("tempo")
+            instrument_raw = get("instrument")
+            instrument = parse_instrument(instrument_raw) if instrument_raw else None
+        else:
+            tempo_raw = ""
+            rest = []
+            for i, cell in enumerate(cells):
+                if not tempo_raw and parse_tempo(cell):
+                    tempo_raw = cell
+                elif i > 0 and not instrument and parse_instrument(cell):   # התא הראשון הוא שם היצירה
+                    instrument = parse_instrument(cell)
+=======
+        if header:
+            get = lambda k: cells[header[k]] if k in header and header[k] < len(cells) else ""
+            title, composer, tempo_raw = get("title"), get("composer"), get("tempo")
+        else:
+            tempo_raw = ""
+            rest = []
+            for cell in cells:
+                if not tempo_raw and parse_tempo(cell):
+                    tempo_raw = cell
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
                 else:
                     rest.append(cell)
             rest = [c for c in rest if c]
             title = rest[0] if rest else ""
             composer = rest[1] if len(rest) > 1 else ""
+<<<<<<< HEAD
             for extra in rest[2:]:
                 notes.append(f"שדה לא מזוהה (לא נקלט): {extra}")
+=======
+            if len(rest) > 2:
+                if not tempo_raw:
+                    tempo_raw = rest[2]          # שדה שלישי שאינו קצב מוכר: מדווחים עליו כקצב לא מזוהה
+                    rest = rest[:2] + rest[3:]
+                if len(rest) > 2:
+                    notes.append("עמודות עודפות לא נקלטו")
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
         if not title:
             skipped.append((line, "אין שם יצירה"))
             continue
@@ -260,7 +357,21 @@ def parse_file(path):
                 title, composer = parts[0].strip(), parts[1].strip()
         if not composer:
             notes.append("לא צוין מלחין")
+<<<<<<< HEAD
         entries.append({"line": line, "title": title, "composer": composer, **e, "notes": notes})
+=======
+        tempo = parse_tempo(tempo_raw) if tempo_raw else None
+        if tempo_raw and not tempo:
+            notes.append(f"קצב לא מזוהה: {tempo_raw}")
+<<<<<<< HEAD
+        if instrument_raw and not instrument:
+            notes.append(f"כלי לא מזוהה: {instrument_raw} (ייעשה שימוש בכלי שנבחר בטופס)")
+        entries.append({"line": line, "title": title, "composer": composer, "tempo": tempo,
+                        "instrument": instrument, "notes": notes})
+=======
+        entries.append({"line": line, "title": title, "composer": composer, "tempo": tempo, "notes": notes})
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
     return entries, skipped
 
 
@@ -292,14 +403,25 @@ def resolve_composer(text, known):
 
 def build_rows(entries, params):
     """
+<<<<<<< HEAD
     params (הכול רשות; ערך שחסר בשורה נלקח מכאן, ואם גם כאן חסר הוא נשאר ריק):
     instrument, difficulty (1-5), period, origin (לשירים), key, minutes.
     מחזיר רשימת יצירות במבנה של המאגר.
+=======
+<<<<<<< HEAD
+    params: instrument (כלי ברירת מחדל לשורות שלא צוין בהן כלי), difficulty (1-5), period,
+    origin (לשירים), key (או None), minutes (או None). מחזיר רשימת יצירות במבנה של המאגר.
+=======
+    params: instrument, difficulty (1-5), period, origin (לשירים), key (או None), minutes (או None).
+    מחזיר רשימת יצירות במבנה של המאגר.
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
     """
     known = _known_composers()
     rows = []
     for e in entries:
         he, en = resolve_composer(e["composer"], known)
+<<<<<<< HEAD
         instrument = e.get("instrument") or params.get("instrument")
         period = e.get("period") or params.get("period")
         rows.append({
@@ -311,5 +433,18 @@ def build_rows(entries, params):
             "difficulty": e.get("difficulty") or params.get("difficulty"),
             "tempo": e["tempo"],
             "instruments": [instrument] if instrument else [],
+=======
+        rows.append({
+            "title": e["title"], "composer_he": he, "composer_en": en,
+            "period": params["period"],
+            "song_origin": params.get("origin") if params["period"] == SONGS_PERIOD else None,
+            "key": params.get("key"), "minutes": params.get("minutes"),
+            "difficulty": params["difficulty"], "tempo": e["tempo"],
+<<<<<<< HEAD
+            "instruments": [e.get("instrument") or params["instrument"]],
+=======
+            "instruments": [params["instrument"]],
+>>>>>>> 98cee46a9cc080488ce81dfa14369094526c56e1
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
         })
     return rows

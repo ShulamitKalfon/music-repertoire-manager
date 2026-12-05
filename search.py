@@ -21,16 +21,23 @@ def search_pieces(c, catalog=None):
     results = []
     composer = c.get("composer", "").strip().lower()
     for p in catalog:
+<<<<<<< HEAD
         # יצירה שהכלי, הרמה או התקופה שלה לא צוינו לא מסוננת לפי המאפיין הזה
         if p["instruments"] and c["instrument"] not in p["instruments"]:
             continue
         level_gap = 0 if p.get("difficulty") is None else abs(p["difficulty"] - c["difficulty"])
+=======
+        if c["instrument"] not in p["instruments"]:
+            continue
+        level_gap = abs(p["difficulty"] - c["difficulty"])
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
         if level_gap > LEVEL_TOLERANCE:
             continue
         # יצירה שאורכה לא צוין לא מסוננת לפי אורך
         dur_gap = 0 if p.get("minutes") is None else abs(p["minutes"] - c["duration"])
         if dur_gap > DURATION_TOLERANCE:
             continue
+<<<<<<< HEAD
         if c.get("key") and p.get("key") and p["key"] != c["key"]:
             continue
         if composer and composer not in ((p["composer_he"] or "") + " " + (p["composer_en"] or "")).lower():
@@ -38,6 +45,15 @@ def search_pieces(c, catalog=None):
         if c.get("period") and p.get("period") and p["period"] != c["period"]:
             continue
         if c.get("origin") and p.get("song_origin") and p["song_origin"] != c["origin"]:
+=======
+        if c.get("key") and p["key"] != c["key"]:
+            continue
+        if composer and composer not in ((p["composer_he"] or "") + " " + (p["composer_en"] or "")).lower():
+            continue
+        if c.get("period") and p["period"] != c["period"]:
+            continue
+        if c.get("origin") and p.get("song_origin") != c["origin"]:
+>>>>>>> ae9aface0e887f0f692b12985d1cf7c6b266ab72
             continue
         if c.get("tempo") and p.get("tempo") != c["tempo"]:
             continue
